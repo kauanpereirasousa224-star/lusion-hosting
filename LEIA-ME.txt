@@ -1,0 +1,23 @@
+LUSION HOSTING — PACOTE INICIAL
+================================
+
+COMO PUBLICAR PELO GITHUB
+1. Extraia o ZIP.
+2. Abra o repositório correto no GitHub.
+3. Envie os arquivos e pastas mantendo a estrutura:
+   index.html
+   minecraft.html, terraria.html, palworld.html, cs2.html, fivem.html, rust.html
+   bots.html, web.html, cliente.html, admin.html
+   assets/style.css e assets/app.js
+4. Confirme as alterações.
+5. Em Settings > Pages, confira qual branch e pasta estão sendo publicadas.
+6. Aguarde a publicação e atualize o site.
+
+IMPORTANTE
+Este pacote é um site estático/front-end. As páginas de cliente e administração são
+apenas demonstrações visuais. Não há login real, banco de dados, pagamentos,
+gerenciamento de arquivos, provisionamento de servidores ou hospedagem operacional.
+Para operar comercialmente, será necessário desenvolver backend seguro, autenticação,
+banco de dados, integração de pagamentos e infraestrutura de servidores.
+
+A marca e a identidade visual usam preto e laranja.
