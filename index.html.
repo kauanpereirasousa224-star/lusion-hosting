@@ -1,350 +1,392 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#09090b">
 <title>Lusion Hosting | Sua infraestrutura, sem limites</title>
 <meta name="description" content="Hospedagem de servidores de jogos, bots Discord e sites com a qualidade Lusion Hosting.">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root {
   --bg: #09090b;
   --panel: #111114;
-  --orange: #ff6b22;
-  --text: #f5f5f5;
-  --muted: #96969f;
-  --line: rgba(255,255,255,.09);
+  --panel2: #17171b;
+  --laranja: #ff6b22;
+  --texto: #f5f5f5;
+  --silenciado: #969696;
+  --linha: rgba(255,255,255,.09);
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { scroll-behavior:smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
 
 .container {
-  width:min(1160px, 90%);
-  margin:auto;
+  width: min(1150px, 90%);
+  margin: auto;
 }
 
 header {
-  height:82px;
-  display:flex;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  background:rgba(9,9,11,.92);
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(9,9,11,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--linha);
 }
 
-.nav {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
+.navbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
 
 .logo {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:25px;
-  font-weight:700;
-  letter-spacing:-1.5px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
-.logo span { color:var(--orange); }
+.logo span {
+  color: var(--laranja);
+}
 
 .links {
-  display:flex;
-  align-items:center;
-  gap:27px;
-  color:#b8b8be;
-  font-size:13px;
+  display: flex;
+  align-items: center;
+  gap: 27px;
 }
 
-.links a:hover { color:var(--orange); }
+.links a {
+  color: #c5c5c5;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.links a:hover {
+  color: var(--laranja);
+}
 
 .btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:13px 20px;
-  border-radius:7px;
-  background:var(--orange);
-  color:#fff;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--laranja);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .2s;
+  border: 1px solid var(--laranja);
+  cursor: pointer;
 }
 
 .btn:hover {
-  background:#ff8548;
-  transform:translateY(-2px);
+  background: #e95710;
+  transform: translateY(-2px);
 }
 
 .btn-outline {
-  background:transparent;
-  border:1px solid var(--line);
+  background: transparent;
+  border-color: var(--linha);
 }
 
 .btn-outline:hover {
-  background:#18181c;
-  border-color:var(--orange);
+  background: var(--panel2);
+  border-color: var(--laranja);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--linha);
+  color: white;
+  font-size: 25px;
+  width: 43px;
+  height: 43px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .hero {
-  min-height:570px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
+  padding: 115px 0 105px;
+  text-align: center;
   background:
-    radial-gradient(ellipse at 80% 40%,rgba(255,107,34,.17),transparent 45%),
-    linear-gradient(120deg,#09090b 35%,#17100d 100%);
-  border-bottom:1px solid var(--line);
-}
-
-.hero::after {
-  content:"";
-  position:absolute;
-  width:420px;
-  height:420px;
-  right:8%;
-  top:70px;
-  border:1px solid rgba(255,107,34,.18);
-  border-radius:50%;
-  box-shadow:0 0 100px rgba(255,107,34,.08),inset 0 0 80px rgba(255,107,34,.05);
-}
-
-.hero-content {
-  max-width:690px;
-  position:relative;
-  z-index:1;
-  padding:90px 0;
+    radial-gradient(ellipse at 50% 0%, rgba(255,107,34,.16), transparent 60%);
 }
 
 .tag {
-  color:var(--orange);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-bottom:22px;
+  display: inline-block;
+  color: var(--laranja);
+  background: rgba(255,107,34,.10);
+  border: 1px solid rgba(255,107,34,.25);
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 23px;
 }
 
-h1 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.04;
-  letter-spacing:-4px;
-  margin-bottom:24px;
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.08;
+  font-weight: 900;
+  max-width: 850px;
+  margin: auto;
 }
 
-h1 span { color:var(--orange); }
+.hero h1 span {
+  color: var(--laranja);
+}
 
 .hero p {
-  color:var(--muted);
-  font-size:16px;
-  line-height:1.8;
-  max-width:550px;
-  margin-bottom:32px;
+  color: var(--silenciado);
+  max-width: 620px;
+  margin: 22px auto 30px;
+  font-size: 16px;
 }
 
-.actions { display:flex; flex-wrap:wrap; gap:12px; }
-
-section { padding:90px 0; }
-
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:25px;
-  margin-bottom:35px;
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.section-head h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(28px,4vw,39px);
-  letter-spacing:-1.5px;
+section {
+  padding: 85px 0;
 }
 
-.section-head p {
-  color:var(--muted);
-  font-size:13px;
-  margin-top:9px;
-  line-height:1.7;
+.section-title {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-title small {
+  color: var(--laranja);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  font-size: clamp(28px, 5vw, 40px);
+  margin: 8px 0;
+}
+
+.section-title p {
+  color: var(--silenciado);
+  max-width: 600px;
+  margin: auto;
 }
 
 .grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
 .card {
-  background:linear-gradient(145deg,#151518,#0e0e11);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:26px;
-  min-height:185px;
-  transition:.25s;
+  background: var(--panel);
+  border: 1px solid var(--linha);
+  border-radius: 13px;
+  padding: 25px;
+  transition: .25s;
 }
 
 .card:hover {
-  border-color:rgba(255,107,34,.55);
-  transform:translateY(-4px);
+  transform: translateY(-5px);
+  border-color: var(--laranja);
 }
 
-.card small {
-  color:var(--orange);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+.card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255,107,34,.12);
+  color: var(--laranja);
+  font-size: 23px;
+  margin-bottom: 18px;
 }
 
 .card h3 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:21px;
-  margin:17px 0 9px;
+  font-size: 19px;
+  margin-bottom: 8px;
 }
 
 .card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+  color: var(--silenciado);
+  font-size: 14px;
+  margin-bottom: 18px;
 }
 
-.card .more {
-  display:inline-block;
-  color:var(--orange);
-  font-size:12px;
-  font-weight:700;
-  margin-top:22px;
+.card a {
+  color: var(--laranja);
+  font-weight: 800;
+  font-size: 13px;
 }
 
-.services { background:#0e0e11; }
+.services {
+  background: #0d0d10;
+}
 
 .service-card {
-  padding:30px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#121215;
+  min-height: 205px;
 }
 
-.service-card h3 {
-  font-size:20px;
-  margin:15px 0 10px;
-}
-
-.service-card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-
-.service-mark {
-  width:42px;
-  height:42px;
-  border-radius:9px;
-  display:grid;
-  place-items:center;
-  color:var(--orange);
-  background:rgba(255,107,34,.12);
-  font-weight:800;
-}
-
-.plans .card { min-height:230px; }
-
-.plan-name {
-  color:var(--orange);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
+.plans .card {
+  text-align: center;
 }
 
 .plan-price {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:28px;
-  margin:17px 0 8px;
+  color: var(--laranja);
+  font-size: 27px;
+  font-weight: 900;
+  margin: 15px 0;
 }
 
-.plan-price span {
-  color:var(--muted);
-  font-size:12px;
-  font-family:'DM Sans',sans-serif;
+.plan-label {
+  display: inline-block;
+  color: var(--laranja);
+  font-size: 11px;
+  font-weight: 900;
+  background: rgba(255,107,34,.10);
+  padding: 5px 10px;
+  border-radius: 20px;
 }
 
-.plan-note {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
+.community {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255,107,34,.12), transparent 65%);
 }
 
-.discord {
-  padding:55px;
-  border:1px solid rgba(255,107,34,.25);
-  border-radius:13px;
-  background:radial-gradient(ellipse at right,#29170f,#111114 65%);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
+.community-box {
+  background: var(--panel);
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 50px 25px;
 }
 
-.discord h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:30px;
-  margin-bottom:10px;
-}
-
-.discord p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+.community-box p {
+  color: var(--silenciado);
+  margin: 12px auto 25px;
+  max-width: 550px;
 }
 
 footer {
-  border-top:1px solid var(--line);
-  padding:35px 0;
-  color:var(--muted);
-  font-size:12px;
+  border-top: 1px solid var(--linha);
+  padding: 30px 0;
+  color: var(--silenciado);
+  font-size: 13px;
 }
 
 .footer-content {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
-footer .logo { color:white; }
-
-@media(max-width:800px) {
-  .links { display:none; }
-  .grid { grid-template-columns:repeat(2,1fr); }
-  .hero { min-height:500px; }
-  .hero::after { right:-220px; opacity:.5; }
-  .discord { padding:30px; flex-direction:column; align-items:flex-start; }
+footer strong {
+  color: var(--texto);
 }
 
-@media(max-width:520px) {
-  .grid { grid-template-columns:1fr; }
-  .section-head { align-items:flex-start; flex-direction:column; }
-  h1 { letter-spacing:-2px; }
-  section { padding:65px 0; }
+@media(max-width: 800px) {
+  .navbar {
+    min-height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    padding: 22px 5%;
+    background: #101013;
+    border-bottom: 1px solid var(--linha);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .links a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .links .btn {
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 85px 0;
+  }
+}
+
+@media(max-width: 550px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 </style>
 </head>
@@ -352,188 +394,186 @@ footer .logo { color:white; }
 <body>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">LUSION<span>.</span></a>
+  <div class="container navbar">
+    <a href="#inicio" class="logo">LUSION<span>.</span></a>
 
-    <nav class="links">
-      <a href="#">Início</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="links" id="menuLinks">
+      <a href="#inicio">Início</a>
       <a href="#jogos">Jogos</a>
       <a href="#servicos">Serviços</a>
       <a href="#planos">Planos</a>
-      <a href="#discord">Comunidade</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#cliente" class="btn">Área do cliente</a>
     </nav>
-
-    <a class="btn" href="#cliente">Área do cliente</a>
   </div>
 </header>
 
 <main>
 
-<div class="hero">
+<section class="hero" id="inicio">
   <div class="container">
-    <div class="hero-content">
-      <div class="tag">Lusion Hosting · Performance e tecnologia</div>
+    <span class="tag">INFRAESTRUTURA • TECNOLOGIA • PERFORMANCE</span>
 
-      <h1>Sua estrutura.<br>Nossas <span>soluções.</span></h1>
+    <h1>Sua estrutura.<br><span>Nossas soluções.</span></h1>
 
-      <p>
-        Hospedagem de servidores, bots e sites com tecnologia,
-        estabilidade e suporte para levar seus projetos mais longe.
-      </p>
+    <p>
+      Tenha tudo o que precisa para seus projetos em um só lugar.
+      Hospedagem de jogos, bots Discord e sites com a Lusion Hosting.
+    </p>
 
-      <div class="actions">
-        <a class="btn" href="#jogos">Conhecer serviços</a>
-        <a class="btn btn-outline" href="#cliente">Acessar painel</a>
-      </div>
+    <div class="hero-actions">
+      <a href="#jogos" class="btn">Conhecer serviços</a>
+      <a href="#comunidade" class="btn btn-outline">Nossa comunidade</a>
     </div>
   </div>
-</div>
+</section>
 
 <section id="jogos">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="tag">Catálogo de hospedagem</div>
-        <h2>Escolha seu próximo servidor.</h2>
-        <p>Uma estrutura preparada para diferentes tipos de projetos.</p>
-      </div>
+    <div class="section-title">
+      <small>Hospedagem de jogos</small>
+      <h2>Seu servidor começa aqui.</h2>
+      <p>Explore as opções de hospedagem para seus jogos favoritos.</p>
     </div>
 
     <div class="grid">
-      <a class="card" href="minecraft.html">
-        <small>Game hosting</small>
+      <article class="card">
+        <div class="card-icon">⛏️</div>
         <h3>Minecraft</h3>
-        <p>Crie seu mundo, configure seus mods e jogue com sua comunidade.</p>
-        <span class="more">Conhecer hospedagem →</span>
-      </a>
+        <p>Crie seu próprio mundo e jogue com seus amigos.</p>
+        <a href="minecraft.html">Conhecer hospedagem →</a>
+      </article>
 
-      <a class="card" href="terraria.html">
-        <small>Game hosting</small>
+      <article class="card">
+        <div class="card-icon">🌳</div>
         <h3>Terraria</h3>
-        <p>Monte seu mundo e aventure-se com seus amigos.</p>
-        <span class="more">Conhecer hospedagem →</span>
-      </a>
+        <p>Monte sua aventura e convide seus jogadores.</p>
+        <a href="terraria.html">Conhecer hospedagem →</a>
+      </article>
 
-      <a class="card" href="palworld.html">
-        <small>Game hosting</small>
+      <article class="card">
+        <div class="card-icon">🦖</div>
         <h3>Palworld</h3>
-        <p>Tenha seu próprio espaço para jogar em comunidade.</p>
-        <span class="more">Conhecer hospedagem →</span>
-      </a>
+        <p>Prepare seu próprio mundo de aventura.</p>
+        <a href="palworld.html">Conhecer hospedagem →</a>
+      </article>
 
-      <a class="card" href="cs2.html">
-        <small>Game hosting</small>
+      <article class="card">
+        <div class="card-icon">🎯</div>
         <h3>Counter-Strike 2</h3>
-        <p>Configure servidores para suas partidas e comunidades.</p>
-        <span class="more">Conhecer hospedagem →</span>
-      </a>
+        <p>Estrutura para suas partidas e comunidades.</p>
+        <a href="cs2.html">Conhecer hospedagem →</a>
+      </article>
 
-      <a class="card" href="fivem.html">
-        <small>Game hosting</small>
+      <article class="card">
+        <div class="card-icon">🚗</div>
         <h3>FiveM</h3>
-        <p>Estrutura para projetos de roleplay e comunidades.</p>
-        <span class="more">Conhecer hospedagem →</span>
-      </a>
+        <p>Prepare seu projeto de roleplay.</p>
+        <a href="fivem.html">Conhecer hospedagem →</a>
+      </article>
 
-      <a class="card" href="rust.html">
-        <small>Game hosting</small>
+      <article class="card">
+        <div class="card-icon">🛠️</div>
         <h3>Rust</h3>
-        <p>Prepare seu servidor e reúna seus jogadores.</p>
-        <span class="more">Conhecer hospedagem →</span>
-      </a>
+        <p>Crie seu espaço de sobrevivência.</p>
+        <a href="rust.html">Conhecer hospedagem →</a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="services" id="servicos">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="tag">Muito além dos jogos</div>
-        <h2>Outras soluções Lusion.</h2>
-        <p>Mais ferramentas para manter seus projetos online.</p>
-      </div>
+    <div class="section-title">
+      <small>Nossas soluções</small>
+      <h2>Mais que hospedagem.</h2>
+      <p>Ferramentas e serviços para tirar seus projetos do papel.</p>
     </div>
 
     <div class="grid">
-      <a class="service-card" href="bots.html">
-        <div class="service-mark">B</div>
-        <h3>Discord Bot Hosting</h3>
-        <p>Hospede seus bots Discord e mantenha seus projetos disponíveis.</p>
-        <span class="more">Saiba mais →</span>
-      </a>
+      <article class="card service-card">
+        <div class="card-icon">🤖</div>
+        <h3>Hospedagem de Bots</h3>
+        <p>Mantenha seus bots Discord disponíveis para sua comunidade.</p>
+        <a href="bots.html">Saiba mais →</a>
+      </article>
 
-      <a class="service-card" href="web.html">
-        <div class="service-mark">W</div>
-        <h3>Web Hosting</h3>
-        <p>Hospedagem para sites, páginas e projetos web.</p>
-        <span class="more">Saiba mais →</span>
-      </a>
+      <article class="card service-card">
+        <div class="card-icon">🌐</div>
+        <h3>Hospedagem de Sites</h3>
+        <p>Coloque seu site na internet e apresente seu projeto.</p>
+        <a href="web.html">Saiba mais →</a>
+      </article>
 
-      <a class="service-card" href="#cliente">
-        <div class="service-mark">L</div>
+      <article class="card service-card">
+        <div class="card-icon">⚙️</div>
         <h3>Painel Lusion</h3>
-        <p>Gerencie seus serviços e acompanhe seus projetos em um só lugar.</p>
-        <span class="more">Acessar painel →</span>
-      </a>
+        <p>Uma experiência centralizada para administrar seus serviços.</p>
+        <a href="#cliente">Área do cliente →</a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="plans" id="planos">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="tag">Planos Lusion</div>
-        <h2>Um plano para cada projeto.</h2>
-        <p>Escolha entre nossas futuras opções de hospedagem.</p>
-      </div>
+    <div class="section-title">
+      <small>Nossos planos</small>
+      <h2>Escolha sua estrutura.</h2>
+      <p>Estamos preparando opções para diferentes necessidades.</p>
     </div>
 
     <div class="grid">
-      <div class="card">
-        <div class="plan-name">BASIC</div>
+      <article class="card">
+        <span class="plan-label">BASIC</span>
+        <h3>Plano Basic</h3>
         <div class="plan-price">Em breve</div>
-        <p class="plan-note">Para começar seu projeto com o essencial.</p>
-      </div>
+        <p>Uma opção para começar seu projeto.</p>
+      </article>
 
-      <div class="card">
-        <div class="plan-name">PRO</div>
+      <article class="card">
+        <span class="plan-label">PRO</span>
+        <h3>Plano Pro</h3>
         <div class="plan-price">Em breve</div>
-        <p class="plan-note">Mais recursos para projetos em crescimento.</p>
-      </div>
+        <p>Mais possibilidades para seus projetos.</p>
+      </article>
 
-      <div class="card">
-        <div class="plan-name">ULTRA</div>
+      <article class="card">
+        <span class="plan-label">ULTRA</span>
+        <h3>Plano Ultra</h3>
         <div class="plan-price">Em breve</div>
-        <p class="plan-note">Uma solução avançada para projetos maiores.</p>
-      </div>
+        <p>Uma estrutura para projetos maiores.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="discord">
+<section class="community" id="comunidade">
   <div class="container">
-    <div class="discord">
-      <div>
-        <div class="tag">Comunidade Lusion</div>
-        <h2>Faça parte da nossa comunidade.</h2>
-        <p>Entre no nosso Discord para acompanhar novidades e receber suporte.</p>
-      </div>
-      <a class="btn" href="#" target="_blank">Entrar no Discord</a>
+    <div class="community-box">
+      <span class="tag">COMUNIDADE LUSION</span>
+      <h2>Faça parte da nossa comunidade.</h2>
+      <p>
+        Acompanhe novidades, atualizações e informações
+        sobre os serviços da Lusion Hosting.
+      </p>
+      <a href="#" class="btn">Entrar no Discord</a>
     </div>
   </div>
 </section>
 
 <section id="cliente">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="tag">Área exclusiva</div>
-        <h2>Seus serviços em um só lugar.</h2>
-        <p>Em breve, você poderá gerenciar seus servidores, arquivos, pagamentos e suporte pelo painel Lusion.</p>
-      </div>
-      <a class="btn btn-outline" href="#">Painel do cliente</a>
+    <div class="section-title">
+      <small>Área do cliente</small>
+      <h2>Seus serviços em um só lugar.</h2>
+      <p>O painel do cliente da Lusion Hosting está em desenvolvimento.</p>
+      <br>
+      <a href="#" class="btn">Acessar painel</a>
     </div>
   </div>
 </section>
@@ -542,13 +582,46 @@ footer .logo { color:white; }
 
 <footer>
   <div class="container footer-content">
-    <div>
-      <div class="logo">LUSION<span>.</span></div>
-      <p>Sua estrutura começa aqui.</p>
-    </div>
+    <p><strong>LUSION HOSTING</strong> — Sua infraestrutura, sem limites.</p>
     <p>© 2026 Lusion Hosting. Todos os direitos reservados.</p>
   </div>
 </footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const menuLinks = document.getElementById('menuLinks');
+
+function fecharMenu() {
+  menuLinks.classList.remove('open');
+  menuToggle.textContent = '☰';
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Abrir menu');
+}
+
+menuToggle.addEventListener('click', function () {
+  const aberto = menuLinks.classList.toggle('open');
+
+  menuToggle.textContent = aberto ? '✕' : '☰';
+  menuToggle.setAttribute('aria-expanded', String(aberto));
+  menuToggle.setAttribute(
+    'aria-label',
+    aberto ? 'Fechar menu' : 'Abrir menu'
+  );
+});
+
+menuLinks.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', fecharMenu);
+});
+
+document.addEventListener('click', function (event) {
+  if (
+    !menuLinks.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ) {
+    fecharMenu();
+  }
+});
+</script>
 
 </body>
 </html>
